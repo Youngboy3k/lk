@@ -29,13 +29,14 @@ export function Header() {
 
   useEffect(() => {
     const hrefs = site.nav.map((n) => n.href);
+    type NavHref = (typeof hrefs)[number];
     const targets = hrefs
       .map((href) => {
         const id = href.replace(/^#/, "");
         const el = document.getElementById(id);
         return el ? { href, el } : null;
       })
-      .filter((t): t is { href: string; el: HTMLElement } => Boolean(t));
+      .filter((t): t is { href: NavHref; el: HTMLElement } => Boolean(t));
     if (targets.length === 0) return;
 
     let ticking = false;
